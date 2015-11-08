@@ -1,1 +1,1 @@
-Welcome to the qemu-patch wiki!
+[[How to]]
