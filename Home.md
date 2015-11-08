@@ -70,7 +70,7 @@ The output file is a Comma Separated Values (CSV) file format, there is how it l
 
 * By clearing the dirty pages each `freq` ms:
 
-`Round:<n>,freq:<frequency>,pages:<amount of dirty pages>,bytes:<total size of dirty pages>`
+`Round:<n>,freq:<frequency>,pages:<amount of pages>,bytes:<total size of pages>`
 
 * By summing the pages (`clear:false`):
 
