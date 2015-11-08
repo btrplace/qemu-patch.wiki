@@ -5,7 +5,7 @@ The command can be then executed using the Livirt cmdline tool `virsh` using the
 
 ## Select the desired version:
 
-### There are currently 3 working versions of the patch located in different branches:
+### There are currently 3 versions of the patch located in different branches:
 
 * `vhpc-14`: version used for experiments in [this](https://hal.inria.fr/hal-01096040) paper published in VHPC'14 workshop.
 * `ucc-15`: version used for experiments in the paper entitled "Scheduling Live-Migrations for Fast, Adaptable and Energy Efficient Relocation Operations" published in UCC'15 conference.
