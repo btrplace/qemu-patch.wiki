@@ -9,7 +9,7 @@ The command can be then executed using the Livirt cmdline tool `virsh` using the
 
 * `vhpc-14`: version used for experiments in [this](https://hal.inria.fr/hal-01096040) paper published in VHPC'14 workshop.
 * `ucc-15`: version used for experiments in the paper entitled "Scheduling Live-Migrations for Fast, Adaptable and Energy Efficient Relocation Operations" published in UCC'15 conference.
-* `2.4.50`: latest version in date based on qemu version 2.4.50.
+* `2.4.50`: latest version in date based on qemu version 2.4.50, commit [496c1b1](https://github.com/btrplace/qemu-patch/commit/496c1b19facc7b850fa0c09899fcc07a0702fbfd) (05/11/15).
 
 ### Retrieve and compile the desired version (example using `ucc-15` branch):
 
