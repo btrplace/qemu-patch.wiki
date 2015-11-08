@@ -38,17 +38,17 @@ The new QMP command is named `query-dirty-pages`, it takes 4 arguments as parame
 
 Retrieve the amount of memory pages dirty in 30 ms:
 
-`virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain>
-'{ "execute": "query-dirty-pages", "arguments": { "file": "/tmp/output_file",
-"freq": 30 } }'`
+``` shell
+virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain> '{ "execute": "query-dirty-pages", "arguments": { "file": "/tmp/output_file", "freq": 30 } }'
+```
 
 ### Multiple independant records:
 
 Now, the same thing but repeated during 1 sec. (20 records):
 
-`virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain>
-'{ "execute": "get-dirty-pages", "arguments": { "file":
-"/tmp/output_file", "freq": 30, "delay": 1000 } }'`
+``` shell
+virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain> '{ "execute": "get-dirty-pages", "arguments": { "file": "/tmp/output_file", "freq": 30, "delay": 1000 } }'
+```
 
 In this example, the underlying memory dirty bitmap is automatically cleaned every `freq` milliseconds, it should thus output very similar results. This can be used for example to compute the average amount of memory pages that get dirty under 30 ms.
 
@@ -56,9 +56,9 @@ In this example, the underlying memory dirty bitmap is automatically cleaned eve
 
 Here, the `clear` parameter is set to `false`, which means that the memory dirty bitmap is only clean at the beginning *and* the end of each record: 
 
-`virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain>
-'{ "execute": "get-dirty-pages", "arguments": { "file":
-"/tmp/output_file", "freq": 30, "delay": 1000, "clear": false } }'`
+``` shell
+virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain> '{ "execute": "get-dirty-pages", "arguments": { "file": "/tmp/output_file", "freq": 30, "delay": 1000, "clear": false } }'
+```
 
 This will give you a good idea of the overall dirty pages progression.
 
@@ -70,8 +70,12 @@ The output file is a Comma Separated Values (CSV) file format, there is how it l
 
 * By clearing the dirty pages each `freq` ms:
 
-`Round:<n>,freq:<frequency>,pages:<amount of pages>,bytes:<total size of pages>`
+``` csv
+Round:<n>,freq:<frequency>,pages:<amount of pages>,bytes:<total size of pages>
+```
 
 * By summing the pages (`clear:false`):
 
-`Round:<n>,total_time:<in ms>,total_pages:<amount of pages>,total_bytes:<size of pages>`
+``` csv
+Round:<n>,total_time:<in ms>,total_pages:<amount of pages>,total_bytes:<size of pages>
+```
