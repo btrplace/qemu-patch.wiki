@@ -47,7 +47,7 @@ virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain> '{ "execute": 
 Now, the same thing but repeated during 1 sec. (20 records):
 
 ``` shell
-virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain> '{ "execute": "get-dirty-pages", "arguments": { "file": "/tmp/output_file", "freq": 30, "delay": 1000 } }'
+virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain> '{ "execute": "query-dirty-pages", "arguments": { "file": "/tmp/output_file", "freq": 30, "delay": 1000 } }'
 ```
 
 In this example, the underlying memory dirty bitmap is automatically cleaned every `freq` milliseconds, it should thus output very similar results. This can be used for example to compute the average amount of memory pages that get dirty under 30 ms.
@@ -57,7 +57,7 @@ In this example, the underlying memory dirty bitmap is automatically cleaned eve
 Here, the `clear` parameter is set to `false`, which means that the memory dirty bitmap is only clean at the beginning *and* the end of each record: 
 
 ``` shell
-virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain> '{ "execute": "get-dirty-pages", "arguments": { "file": "/tmp/output_file", "freq": 30, "delay": 1000, "clear": false } }'
+virsh -c qemu+tcp://<server>/system qemu-monitor-command <domain> '{ "execute": "query-dirty-pages", "arguments": { "file": "/tmp/output_file", "freq": 30, "delay": 1000, "clear": false } }'
 ```
 
 This will give you a good idea of the overall dirty pages progression.
